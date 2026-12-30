@@ -36,8 +36,12 @@
     } else if (status === 401 && answer.canConnect) {
       const failed = new URLSearchParams(location.search).get('connect') === 'failed';
       madeUp(failed ? 'That did not work. Please try to connect again.' : 'It can be your own bottles, from Cellarion. Tick the prices too, and you see what the cat costs you.', true);
+    } else if (answer.code === 'cellar_too_large') {
+      madeUp('Your cellar is larger than the cat can carry. These bottles are made up.', false);
+      $('disconnect').hidden = false;
     } else {
-      madeUp(status === 502 ? 'Cellarion does not answer right now. These bottles are made up.' : 'These bottles are made up.', false);
+      const why = { 502: 'Cellarion does not answer right now. ', 503: 'The cat is busy. Try again in a moment. ', 429: 'That was a lot of asking. Try again in a few minutes. ' }[status] || '';
+      madeUp(`${why}These bottles are made up.`, false);
     }
     if (location.search) history.replaceState(null, '', '/');
   }
