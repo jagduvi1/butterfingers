@@ -1,0 +1,25 @@
+'use strict';
+/* Made-up bottles, so that the game can be played without a cellar. None of these producers exist. */
+window.MADE_UP_BOTTLES = [
+  ['Château Oops', 'Grand Vin', 2010, 'red', 480], ['Château Ne Touchez Pas', 'Réserve', 1996, 'red', 1450],
+  ['Domaine de la Gravité', 'Clos du Bas', 2015, 'red', 320], ['Tenuta Attenzione', 'Riserva', 2006, 'red', 610],
+  ['Weingut Hoppla', 'Riesling', 2019, 'white', 24], ['Bodega Cuidado', 'Gran Reserva', 2011, 'red', 58],
+  ['Clos du Clumsy', 'Pinot Noir', 2018, 'red', 72], ['Cantina Ahia', 'Rosso', 2020, 'red', 14],
+  ['Quinta do Cai-Cai', 'Vintage Port', 1985, 'fortified', 190], ['Maison Patatras', 'Brut', null, 'sparkling', 46],
+  ['Maison Patatras', 'Millésime', 2008, 'sparkling', 165], ['Butterfinger Estate', 'Shiraz', 2017, 'red', 38],
+  ['Slippery Slope', 'Chardonnay', 2021, 'white', 27], ['Slippery Slope', 'Rosé', 2023, 'rosé', 16],
+  ['Weingut Scherben', 'Spätlese', 2016, 'white', 31], ['Weingut Scherben', 'Eiswein', 2009, 'dessert', 120],
+  ['Podere Pavimento', 'Bianco', 2022, 'white', 13], ['Podere Pavimento', 'Rosso', 2019, 'red', 19],
+  ['Domaine Tombé', 'Vieilles Vignes', 2014, 'red', 88], ['Domaine Tombé', 'Blanc', 2020, 'white', 41],
+  ['Falling Rock Cellars', 'Cabernet', 2013, 'red', 95], ['Falling Rock Cellars', 'Zinfandel', 2018, 'red', 29],
+  ['Celler del Gat', 'Garnatxa', 2016, 'red', 44], ['Celler del Gat', 'Cava', null, 'sparkling', 18],
+  ['Château Aïe', 'Sauternes', 2005, 'dessert', 135], ['Château Aïe', 'Rosé', 2022, 'rosé', 15],
+  ['Azienda Ops', 'Barbera', 2020, 'red', 17], ['Azienda Ops', 'Orange', 2021, 'orange', 26],
+  ['Mind the Step', 'Merlot', 2019, 'red', 12], ['Mind the Step', 'Sauvignon', 2022, 'white', 11],
+  ['Finca Se Cayó', 'Malbec', 2017, 'red', 33], ['Finca Se Cayó', 'Rosado', 2023, 'rosé', 10],
+  ['Not My Fault', 'Red Blend', 2021, 'red', 9], ['Not My Fault', 'White Blend', 2022, 'white', 9],
+  ['Schloss Schlupfrig', 'Silvaner', 2020, 'white', 21], ['Gleam & Shatter', 'Tawny 20 Years', null, 'fortified', 62],
+  ['Les Neuf Vies', 'Cuvée du Chat', 2012, 'red', 210], ['Les Neuf Vies', 'Crémant', null, 'sparkling', 22],
+  ['Casa Paw', 'Verdejo', 2021, 'white', 12], ['Casa Paw', 'Tinto', 2015, 'red', 36],
+  ['Last Bottle Left', 'Syrah', 2003, 'red', 260], ['The Good One', 'For a Special Day', 1989, 'red', 980],
+].map(([producer, name, vintage, type, price]) => ({ producer, name, vintage, type, price, currency: 'EUR' }));

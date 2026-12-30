@@ -1,0 +1,61 @@
+:root { --ink: #17130f; --wall: #ffd23f; --floor: #1d8a7a; --paper: #fffdf4; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { overflow: hidden; }
+body {
+  display: grid; place-items: center;
+  color: var(--ink);
+  /* The room goes on to both sides of the game; game.js sets where the floor starts. */
+  background: linear-gradient(var(--wall) var(--floor-y, 88%), var(--ink) var(--floor-y, 88%), var(--ink) calc(var(--floor-y, 88%) + 3px), var(--floor) calc(var(--floor-y, 88%) + 3px));
+  font: 600 17px/1.4 ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+}
+[hidden] { display: none !important; }
+#stage { position: relative; touch-action: none; user-select: none; -webkit-user-select: none; }
+canvas { display: block; width: 100%; height: 100%; }
+
+.screen { position: absolute; left: 0; right: 0; padding: 0 24px; text-align: center; }
+#title { top: 35%; bottom: 0; }
+#whose { margin: 8px auto 16px; font-weight: 800; }
+footer { position: absolute; left: 0; right: 0; bottom: 10px; font-size: 14px; }
+footer button, footer a { display: inline-block; padding: 8px; font-size: 14px; color: #fff; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+/* From the bottom up, so that the button is on the screen however long the names are. */
+#result { top: 0; bottom: 0; display: grid; align-items: end; padding-bottom: 14px; }
+h1 { margin: 0; font: 900 clamp(48px, 17vmin, 76px)/.86 "Arial Black", ui-rounded, system-ui, sans-serif; letter-spacing: -.04em; }
+h1 i { display: inline-block; font-style: normal; transform: translate(.08em, .3em) rotate(28deg); }
+p { margin: 14px auto; max-width: 21em; }
+.small { font-size: 14px; }
+
+button { font: inherit; color: var(--ink); cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.go { display: inline-block; padding: 12px 28px; text-decoration: none; font-size: 21px; font-weight: 900; color: var(--wall); background: var(--ink); border: 0; border-radius: 12px; }
+.other { display: block; margin: 12px auto 0; padding: 6px 12px; font-size: 16px; color: var(--ink); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.go:active { transform: translateY(2px); }
+#mute { position: absolute; z-index: 1; top: 8px; left: 50%; transform: translateX(-50%); min-height: 36px; padding: 0 10px; font-size: 13px; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+
+#title h1 + p { margin-top: 30px; }
+
+.note { max-height: calc(100% - 14px); overflow: auto; touch-action: pan-y; padding: 18px 18px 20px; background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; }
+.note h2 { margin: 0; font: 900 26px/1.1 "Arial Black", ui-rounded, system-ui, sans-serif; letter-spacing: -.02em; outline: none; }
+.note p { margin: 8px auto; }
+#worth { font-size: 20px; }
+#broken { margin: 12px 0; padding: 0; list-style: none; font-size: 14px; text-align: left; }
+#broken li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-top: 1px solid #17130f33; }
+#broken span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* On a wide screen the game is a doorway, and the cat comes and goes behind the frame. */
+@media (min-aspect-ratio: 7/10) {
+  :root { --side: #efb91f; --side-floor: #166e61; }
+  body { background: linear-gradient(var(--side) var(--floor-y, 88%), var(--ink) var(--floor-y, 88%), var(--ink) calc(var(--floor-y, 88%) + 3px), var(--side-floor) calc(var(--floor-y, 88%) + 3px)); }
+  #stage { box-shadow: 0 0 0 4px var(--ink); }
+}
+
+@media (max-height: 620px) { .how { display: none; } }
+
+/* The privacy page */
+body.text { display: block; overflow: auto; background: var(--wall); }
+.text main { max-width: 38em; margin: 0 auto; padding: 32px 20px 60px; }
+.text h1 { font-size: 44px; line-height: 1; }
+.text h2 { margin: 28px 0 0; font-size: 20px; }
+.text p { max-width: none; margin: 10px 0; }
+.text a { color: inherit; }
